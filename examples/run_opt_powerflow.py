@@ -2,7 +2,7 @@ from pathlib import Path
 
 from pf_tool import ExportSolution, OptimizationPowerFlow
 
-data_file = Path(__file__).resolve().parents[1] / "tests" / "data" / "CASO01-FLOW.dat"
+data_file = Path(__file__).resolve().parents[1] / "tests" / "data" / "br-data" / "CASO01-FLOW.dat"
 output_file = Path(__file__).resolve().parent / "results" / "CASO01-FLOW-opt.xlsx"
 warm_start = True  # False starts the NLP from the voltages stored in the case
 print_iterations = True  # print the Ipopt iteration log of each NLP solve

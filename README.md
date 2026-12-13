@@ -49,15 +49,20 @@ Check it with `ipopt --version`. Or skip `PATH` and pass the executable directly
 
 ```python
 nlp = OptimizationPowerFlow(
-    filename="tests/data/CASO01-FLOW.dat",
+    filename="tests/data/br-data/CASO01-FLOW.dat",
     ipopt_executable="path/to/solver",
     warm_start=True,
     print_iterations=True,
 ).solve()
 ```
 
-`DCPowerFlow`, `NewtonRaphsonPowerFlow`, `LevenbergMarquardtPowerFlow`, and
-`FastDecoupledPowerFlow` do not need Ipopt.
+If `uv` and `ipython` are enabled, it can be run as
+
+```bash
+uv run ipython -i examples/run_opt_powerflow.py
+```
+
+from root project.
 
 ### Parsing BIPS files (PWF and NTW)
 
