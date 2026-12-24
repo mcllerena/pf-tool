@@ -1050,14 +1050,16 @@ class ACOptimalPowerFlow:
         self._reference_case: PowerFlowCase | None = None
 
     def _prepare_case(
-        self, reference_case: PowerFlowCase
+        self, reference_case: PowerFlowCase, *, warm_start_use_case_iterations: bool = False
     ) -> tuple[PowerFlowCase, ReducedCase, np.ndarray]:
         operating_case = deepcopy(reference_case)
         if self.warm_start:
             warm_solver = NewtonRaphsonPowerFlow(
                 filename=self.filename,
                 tolerance=self.tolerance,
-                max_iterations=min(100, self.max_iterations),
+                max_iterations=(
+                    None if warm_start_use_case_iterations else min(100, self.max_iterations)
+                ),
                 control_method="sequential",
                 linear_solver=self.warm_start_linear_solver,
             )
