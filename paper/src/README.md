@@ -36,17 +36,17 @@ cannot make an island without sufficient generation feasible.
 
 ## 3. Sets
 
-| Set | Meaning |
-| --- | --- |
-| `DBAR` | Reduced AC buses, indexed from zero |
-| `DLIN` | Connected reduced-bus pairs in the off-diagonal Ybus |
-| `PGEN` | Reference buses whose active generation can balance the system |
-| `ORIGINAL_BUS` | Original buses for expanded voltage/angle limits |
-| `DCER` | SVC devices |
-| `LTC` | Enabled voltage-controlling transformer groups with nonzero tap range |
-| `SWITCHED_SHUNT` | Controllable shunt banks |
-| `HVDC` | Active independent LCC poles |
-| `TERMINAL` | `(pole, side)` pairs: rectifier `0`, inverter `1` |
+| Set              | Meaning                                                               |
+| ---------------- | --------------------------------------------------------------------- |
+| `DBAR`           | Reduced AC buses, indexed from zero                                   |
+| `DLIN`           | Connected reduced-bus pairs in the off-diagonal Ybus                  |
+| `PGEN`           | Reference buses whose active generation can balance the system        |
+| `ORIGINAL_BUS`   | Original buses for expanded voltage/angle limits                      |
+| `DCER`           | SVC devices                                                           |
+| `LTC`            | Enabled voltage-controlling transformer groups with nonzero tap range |
+| `SWITCHED_SHUNT` | Controllable shunt banks                                              |
+| `HVDC`           | Active independent LCC poles                                          |
+| `TERMINAL`       | `(pole, side)` pairs: rectifier `0`, inverter `1`                     |
 
 `DLIN` is an equivalent-network set, not a list of physical circuits.
 Parallel physical circuits contribute to the same Ybus entries.
@@ -55,21 +55,21 @@ Parallel physical circuits contribute to the same Ybus entries.
 
 AC powers are in per unit on `BASE`; angles are in radians.
 
-| Parameters/data | Meaning |
-| --- | --- |
-| `BASE`, `Pl`, `Ql` | System MVA base and bus demand |
-| `Gself`, `Bself` | Diagonal Ybus terms |
-| `Gfrom`, `Bfrom`, `Gto`, `Bto` | Directed off-diagonal Ybus terms |
-| Bus data | Types, input generation and voltage limits/setpoints |
-| Reduction data | Bus mapping and complex voltage scales |
-| LTC data | Tap/shift bounds, initial setting, controlled bus and setpoint |
-| `TLTC` | Case-specified LTC voltage-control half-band |
-| Shunt data | Injection bounds, initial injection and controlled-bus deadband |
-| SVC data | Mode, droop slope, voltage reference and capability bounds |
-| `Rdc`, `Pdc` | DC line resistance in ohms and specified transfer in MW |
-| `Vbridge`, `Xcomm`, `Nbridge` | Bridge voltage in kV, commutation reactance in ohms and bridge count |
-| `Vscale`, `converter_bus` | Converter AC-voltage scale and reduced AC bus |
-| Converter data | Tap/angle bounds and the DC slack-terminal voltage |
+| Parameters/data                | Meaning                                                              |
+| ------------------------------ | -------------------------------------------------------------------- |
+| `BASE`, `Pl`, `Ql`             | System MVA base and bus demand                                       |
+| `Gself`, `Bself`               | Diagonal Ybus terms                                                  |
+| `Gfrom`, `Bfrom`, `Gto`, `Bto` | Directed off-diagonal Ybus terms                                     |
+| Bus data                       | Types, input generation and voltage limits/setpoints                 |
+| Reduction data                 | Bus mapping and complex voltage scales                               |
+| LTC data                       | Tap/shift bounds, initial setting, controlled bus and setpoint       |
+| `TLTC`                         | Case-specified LTC voltage-control half-band                         |
+| Shunt data                     | Injection bounds, initial injection and controlled-bus deadband      |
+| SVC data                       | Mode, droop slope, voltage reference and capability bounds           |
+| `Rdc`, `Pdc`                   | DC line resistance in ohms and specified transfer in MW              |
+| `Vbridge`, `Xcomm`, `Nbridge`  | Bridge voltage in kV, commutation reactance in ohms and bridge count |
+| `Vscale`, `converter_bus`      | Converter AC-voltage scale and reduced AC bus                        |
+| Converter data                 | Tap/angle bounds and the DC slack-terminal voltage                   |
 
 Device data are read once during preparation. Not every immutable datum needs
 a separate Pyomo `Param`; indexed Pyomo parameters identify the algebraic
@@ -77,21 +77,21 @@ network and converter quantities.
 
 ## 5. Variables
 
-| Variables | Meaning and bounds |
-| --- | --- |
-| `vm`, `va` | Reduced-bus magnitude and angle; magnitude has wide `0.2-2.0` pu bounds |
-| `pgen`, `qgen` | Bus active/reactive generation |
-| `qsvc` | SVC reactive injection in pu |
-| `ltc_shift`, `ltc_error` | Continuous transformer-group shift and voltage-control residual |
-| `shunt_q` | Continuous shunt susceptance represented as nominal-voltage reactive power in pu |
-| `svc_control_error` | Signed SVC droop residual |
-| `voltage_lower_slack`, `voltage_upper_slack` | Original-bus voltage-limit violations |
-| `angle_lower_slack`, `angle_upper_slack` | Original-bus angle-limit violations |
-| `dc_current` | Nonnegative pole current in kA |
-| `dc_voltage` | Positive terminal voltage in kV |
-| `converter_tap`, `converter_angle` | Bounded tap and firing/extinction angle |
-| `converter_overlap`, `converter_power_angle` | Overlap and fundamental power-factor angle, between zero and pi/2 |
-| `converter_q` | Nonnegative converter reactive withdrawal in pu |
+| Variables                                    | Meaning and bounds                                                               |
+| -------------------------------------------- | -------------------------------------------------------------------------------- |
+| `vm`, `va`                                   | Reduced-bus magnitude and angle; magnitude has wide `0.2-2.0` pu bounds          |
+| `pgen`, `qgen`                               | Bus active/reactive generation                                                   |
+| `qsvc`                                       | SVC reactive injection in pu                                                     |
+| `ltc_shift`, `ltc_error`                     | Continuous transformer-group shift and voltage-control residual                  |
+| `shunt_q`                                    | Continuous shunt susceptance represented as nominal-voltage reactive power in pu |
+| `svc_control_error`                          | Signed SVC droop residual                                                        |
+| `voltage_lower_slack`, `voltage_upper_slack` | Original-bus voltage-limit violations                                            |
+| `angle_lower_slack`, `angle_upper_slack`     | Original-bus angle-limit violations                                              |
+| `dc_current`                                 | Nonnegative pole current in kA                                                   |
+| `dc_voltage`                                 | Positive terminal voltage in kV                                                  |
+| `converter_tap`, `converter_angle`           | Bounded tap and firing/extinction angle                                          |
+| `converter_overlap`, `converter_power_angle` | Overlap and fundamental power-factor angle, between zero and pi/2                |
+| `converter_q`                                | Nonnegative converter reactive withdrawal in pu                                  |
 
 Non-reference active generation is fixed. Standard PV/reference voltages and
 PQ reactive generation are fixed according to the prepared bus types.
@@ -525,19 +525,19 @@ The conflict presolve identified incompatible hard shunt/LTC bands in CASO03
 and CASO08, which were solved with shunt slacks. The other nine cases used hard
 shunt deadbands. The single JSON summary records the relaxation for each case.
 
-| Case | Iterations | Ipopt CPU (s) | Min voltage (pu) | Max voltage (pu) | Shunt fallback |
-| --- | ---: | ---: | ---: | ---: | :---: |
-| CASO01 | 34 | 22.587 | 0.7775 | 1.2133 | No |
-| CASO02 | 35 | 23.173 | 0.7839 | 1.1878 | No |
-| CASO03 | 45 | 30.879 | 0.7570 | 1.1779 | Yes |
-| CASO04 | 33 | 16.993 | 0.7510 | 1.1344 | No |
-| CASO05 | 52 | 36.889 | 0.7624 | 1.1899 | No |
-| CASO06 | 48 | 34.811 | 0.7540 | 1.3573 | No |
-| CASO07 | 42 | 31.802 | 0.7480 | 1.3381 | No |
-| CASO08 | 42 | 21.052 | 0.7460 | 1.2552 | Yes |
-| CASO09 | 41 | 28.537 | 0.7549 | 1.1711 | No |
-| CASO10 | 37 | 23.670 | 0.7460 | 1.1657 | No |
-| CASO11 | 35 | 25.540 | 0.8342 | 1.1947 | No |
+| Case   | Iterations | Ipopt CPU (s) | Min voltage (pu) | Max voltage (pu) | Shunt fallback |
+| ------ | ---------: | ------------: | ---------------: | ---------------: | :------------: |
+| CASO01 |         34 |        22.587 |           0.7775 |           1.2133 |       No       |
+| CASO02 |         35 |        23.173 |           0.7839 |           1.1878 |       No       |
+| CASO03 |         45 |        30.879 |           0.7570 |           1.1779 |      Yes       |
+| CASO04 |         33 |        16.993 |           0.7510 |           1.1344 |       No       |
+| CASO05 |         52 |        36.889 |           0.7624 |           1.1899 |       No       |
+| CASO06 |         48 |        34.811 |           0.7540 |           1.3573 |       No       |
+| CASO07 |         42 |        31.802 |           0.7480 |           1.3381 |       No       |
+| CASO08 |         42 |        21.052 |           0.7460 |           1.2552 |      Yes       |
+| CASO09 |         41 |        28.537 |           0.7549 |           1.1711 |       No       |
+| CASO10 |         37 |        23.670 |           0.7460 |           1.1657 |       No       |
+| CASO11 |         35 |        25.540 |           0.8342 |           1.1947 |       No       |
 
 The maximum shunt-deadband slack is approximately 0.019 pu for CASO03 and
 0.024 pu for CASO08. Convergence with these relaxations does not show
@@ -552,19 +552,19 @@ below is the earlier default-formulation run, with a different 120-second CPU
 limit. Times are individual runs, not a controlled performance study;
 objectives and feasible sets differ.
 
-| Case | Default iterations / CPU s | Adaptive iterations / CPU s | Released LTC groups | Shunt slack |
-| --- | ---: | ---: | ---: | ---: |
-| CASO01 | 34 / 22.587 | 31 / 12.274 | 0 | 0 |
-| CASO02 | 35 / 23.173 | 26 / 10.850 | 0 | 0 |
-| CASO03 | 45 / 30.879 | 38 / 14.785 | 1 | 0.0363 pu |
-| CASO04 | 33 / 16.993 | 34 / 13.450 | 0 | 0 |
-| CASO05 | 52 / 36.889 | 43 / 19.567 | 0 | 0 |
-| CASO06 | 48 / 34.811 | 30 / 13.422 | 0 | 0 |
-| CASO07 | 42 / 31.802 | 37 / 18.011 | 0 | 0 |
-| CASO08 | 42 / 21.052 | 36 / 12.011 | 6 | 0.0412 pu |
-| CASO09 | 41 / 28.537 | 39 / 20.082 | 0 | 0 |
-| CASO10 | 37 / 23.670 | 40 / 13.828 | 0 | 0 |
-| CASO11 | 35 / 25.540 | 33 / 15.216 | 0 | 0 |
+| Case   | Default iterations / CPU s | Adaptive iterations / CPU s | Released LTC groups | Shunt slack |
+| ------ | -------------------------: | --------------------------: | ------------------: | ----------: |
+| CASO01 |                34 / 22.587 |                 31 / 12.274 |                   0 |           0 |
+| CASO02 |                35 / 23.173 |                 26 / 10.850 |                   0 |           0 |
+| CASO03 |                45 / 30.879 |                 38 / 14.785 |                   1 |   0.0363 pu |
+| CASO04 |                33 / 16.993 |                 34 / 13.450 |                   0 |           0 |
+| CASO05 |                52 / 36.889 |                 43 / 19.567 |                   0 |           0 |
+| CASO06 |                48 / 34.811 |                 30 / 13.422 |                   0 |           0 |
+| CASO07 |                42 / 31.802 |                 37 / 18.011 |                   0 |           0 |
+| CASO08 |                42 / 21.052 |                 36 / 12.011 |                   6 |   0.0412 pu |
+| CASO09 |                41 / 28.537 |                 39 / 20.082 |                   0 |           0 |
+| CASO10 |                37 / 23.670 |                 40 / 13.828 |                   0 |           0 |
+| CASO11 |                35 / 25.540 |                 33 / 15.216 |                   0 |           0 |
 
 CASO08 previously failed when all LTCs were fixed; the adaptive model releases
 six controls with inconsistent initial targets and converged. CASO03 and

@@ -33,9 +33,12 @@ def best_result(results: list[dict[str, Any]]) -> dict[str, Any]:
         if any("released_ltc_controls" not in result for result in candidates):
             raise ValueError("Cannot compare adaptive results with missing released LTC controls")
         released = {
-            tuple(sorted((control["index"], control["controlled_bus"]) for control in result[
-                "released_ltc_controls"
-            ]))
+            tuple(
+                sorted(
+                    (control["index"], control["controlled_bus"])
+                    for control in result["released_ltc_controls"]
+                )
+            )
             for result in candidates
         }
         if len(released) != 1:
@@ -77,13 +80,13 @@ def main() -> None:
         help="Initially fix LTC taps, releasing inconsistent controls as needed",
     )
     parser.add_argument("--append", action="store_true", help="Update a previous summary")
-    parser.add_argument(
-        "--output", type=Path, default=None
-    )
+    parser.add_argument("--output", type=Path, default=None)
     args = parser.parse_args()
     if args.output is None:
-        name = "benchmark_feasibility_results.json" if args.fixed_tap_feasibility else (
-            "benchmark_results.json"
+        name = (
+            "benchmark_feasibility_results.json"
+            if args.fixed_tap_feasibility
+            else ("benchmark_results.json")
         )
         args.output = Path(__file__).with_name(name)
     if not args.cases:

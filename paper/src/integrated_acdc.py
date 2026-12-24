@@ -269,9 +269,7 @@ def _define_tap_variables(
             max(controls[i].shift, controls[i].shift_min), controls[i].shift_max
         ),
     )
-    model.ltc_error = pyo.Var(
-        model.LTC, bounds=(-voltage_band, voltage_band), initialize=0.0
-    )
+    model.ltc_error = pyo.Var(model.LTC, bounds=(-voltage_band, voltage_band), initialize=0.0)
     for i, control in enumerate(controls):
         measured = control.controlled_scale * pyo.value(
             model.vm[case.bus_index[control.controlled_bus]]

@@ -410,7 +410,11 @@ def test_ltc_variables_use_case_voltage_band() -> None:
     model.vm = pyo.Var([0], initialize=1.1)
     case = SimpleNamespace(bus_index={1: 0})
     control = SimpleNamespace(
-        shift_min=-0.1, shift_max=0.1, shift=0.0, controlled_scale=1.0, controlled_bus=1,
+        shift_min=-0.1,
+        shift_max=0.1,
+        shift=0.0,
+        controlled_scale=1.0,
+        controlled_bus=1,
         setpoint=1.0,
     )
     integrated_acdc._define_tap_variables(model, case, [control], 0.02)
@@ -802,8 +806,10 @@ def test_shunt_ltc_conflict_respects_bus_scale_and_tolerance(
 
 def test_shunt_conflict_uses_case_ltc_band() -> None:
     shunt = SimpleNamespace(
-        controlled_bus=1, control_voltage_scale=1.0,
-        minimum_voltage_pu=0.95, maximum_voltage_pu=1.05,
+        controlled_bus=1,
+        control_voltage_scale=1.0,
+        minimum_voltage_pu=0.95,
+        maximum_voltage_pu=1.05,
     )
     tap = SimpleNamespace(controlled_bus=1, controlled_scale=1.0, setpoint=0.942)
     model = SimpleNamespace(
@@ -824,9 +830,7 @@ def test_proven_shunt_conflict_skips_hard_solve(monkeypatch: pytest.MonkeyPatch)
     model = pyo.ConcreteModel()
     model._case = SimpleNamespace(bus_index={1: 0})
     model._integrated_shunts = [shunt]
-    model._integrated_ltc = [
-        SimpleNamespace(controlled_bus=1, controlled_scale=1.0, setpoint=0.92)
-    ]
+    model._integrated_ltc = [SimpleNamespace(controlled_bus=1, controlled_scale=1.0, setpoint=0.92)]
     model._case_balance_tolerance = 1e-4
     model._ltc_voltage_band = 0.005
     model.DBAR = pyo.Set(initialize=[0])
@@ -882,9 +886,7 @@ def test_switched_shunt_adjusts_existing_reactive_balance(voltage: float) -> Non
         minimum_voltage_pu=0.95,
         maximum_voltage_pu=1.15,
     )
-    case = SimpleNamespace(
-        switched_shunts=[shunt], bus_index={1: 0}, base_mva=100.0, options={}
-    )
+    case = SimpleNamespace(switched_shunts=[shunt], bus_index={1: 0}, base_mva=100.0, options={})
     model = pyo.ConcreteModel()
     model.vm = pyo.Var([0], initialize=voltage)
     model.q = pyo.Var([0], initialize=0.0)
@@ -1030,9 +1032,7 @@ def test_initial_ltc_release_targets_only_inconsistent_fixed_controls() -> None:
         SimpleNamespace(controlled_bus=101),
         SimpleNamespace(controlled_bus=102),
     ]
-    released = integrated_acdc._release_inconsistent_ltc_targets(
-        model, "initial_target_violation"
-    )
+    released = integrated_acdc._release_inconsistent_ltc_targets(model, "initial_target_violation")
     assert released == [(0, 101, "initial_target_violation")]
     assert not model.ltc_shift[0].fixed
     assert model.ltc_shift[1].fixed
@@ -1055,9 +1055,7 @@ def test_failed_fixed_tap_solve_releases_violated_target_within_budget(
     model.va = pyo.Var(model.DBAR, initialize=0.0)
     model.ltc_shift = pyo.Var(model.LTC, initialize=0.1)
     model.ltc_error = pyo.Var(model.LTC, bounds=(-0.01, 0.01), initialize=0)
-    model.ltc_target = pyo.Constraint(
-        model.LTC, rule=lambda m, i: m.vm[0] - 1 == m.ltc_error[i]
-    )
+    model.ltc_target = pyo.Constraint(model.LTC, rule=lambda m, i: m.vm[0] - 1 == m.ltc_error[i])
     model.p_balance = pyo.Constraint(model.DBAR, rule=lambda m, i: m.vm[i] == 1)
     model.q_balance = pyo.Constraint(model.DBAR, rule=lambda m, i: m.vm[i] == 1)
     for name in (
